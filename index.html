@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextGen Solutions - Modern Business Website</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #e0f2fe;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #374151;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 70vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.3));
+            z-index: 2;
+        }
+
+        .hero-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .hero-image.active {
+            opacity: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            color: white;
+            max-width: 600px;
+            transform: translateX(-50px);
+            opacity: 0;
+            animation: slideInLeft 1s ease-out forwards;
+        }
+
+        @keyframes slideInLeft {
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 24px;
+            line-height: 1.1;
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            margin-bottom: 32px;
+            color: #e5e7eb;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: #374151;
+        }
+
+        /* Carousel Controls */
+        .carousel-controls {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 4;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: none;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-controls:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .carousel-prev {
+            left: 20px;
+        }
+
+        .carousel-next {
+            right: 20px;
+        }
+
+        .carousel-indicators {
+            position: absolute;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 4;
+            display: flex;
+            gap: 8px;
+        }
+
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .indicator.active {
+            background: white;
+            transform: scale(1.2);
+        }
+
+        /* Section Styling */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-white {
+            background: white;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+        }
+
+        .section-description {
+            color: #6b7280;
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        /* Certifications */
+        .certifications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 32px;
+            align-items: center;
+        }
+
+        .cert-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 24px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #f9fafb, #e0f2fe);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .cert-item:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+            background: linear-gradient(135deg, #e0f2fe, #ddd6fe);
+        }
+
+        .cert-icon {
+            width: 64px;
+            height: 64px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .cert-item:hover .cert-icon {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .cert-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        /* Catalog Section */
+        .catalog-select {
+            max-width: 400px;
+            margin: 0 auto 48px;
+            padding: 12px 16px;
+            font-size: 16px;
+            border: 2px solid #e0f2fe;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.3s ease;
+            width: 100%;
+        }
+
+        .catalog-select:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .catalog-grid.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .catalog-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .catalog-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .catalog-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .catalog-card:hover .catalog-image {
+            transform: scale(1.1);
+        }
+
+        .catalog-content {
+            padding: 24px;
+        }
+
+        .catalog-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 12px;
+            transition: color 0.3s ease;
+        }
+
+        .catalog-card:hover .catalog-title {
+            color: #2563eb;
+        }
+
+        .catalog-description {
+            color: #6b7280;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .catalog-btn {
+            width: 100%;
+            padding: 10px;
+            background: transparent;
+            border: 2px solid #e5e7eb;
+            border-radius: 6px;
+            color: #374151;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .catalog-card:hover .catalog-btn {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: white;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 32px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, white, #f0f9ff);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-content {
+            display: flex;
+            gap: 16px;
+        }
+
+        .feature-icon {
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1);
+        }
+
+        .feature-text h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 12px;
+            transition: color 0.3s ease;
+        }
+
+        .feature-card:hover .feature-text h3 {
+            color: #2563eb;
+        }
+
+        .feature-text p {
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: start;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 24px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .contact-item:hover {
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .contact-text h3 {
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 4px;
+        }
+
+        .contact-text a {
+            color: #2563eb;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-text a:hover {
+            color: #1d4ed8;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .social-link {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .social-link:hover {
+            transform: scale(1.1);
+        }
+
+        /* Contact Form */
+        .contact-form {
+            background: white;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        .form-textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+            resize: vertical;
+            min-height: 120px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .form-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            background: #111827;
+            color: white;
+            padding: 80px 0 32px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .footer-section h5 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .footer-section p {
+            color: #9ca3af;
+            line-height: 1.6;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #9ca3af;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #374151;
+            padding-top: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 16px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            background: #374151;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            transform: scale(1.1);
+        }
+
+        /* Enhanced Responsive Design */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .hero-description {
+                font-size: 1.1rem;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+
+            .catalog-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                height: 60vh;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-description {
+                font-size: 1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .carousel-controls {
+                width: 40px;
+                height: 40px;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .section-description {
+                font-size: 1rem;
+            }
+
+            .certifications-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .cert-item {
+                padding: 16px;
+            }
+
+            .cert-icon {
+                width: 48px;
+                height: 48px;
+            }
+
+            .cert-name {
+                font-size: 12px;
+            }
+
+            .catalog-select {
+                font-size: 14px;
+                padding: 10px 12px;
+            }
+
+            .catalog-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .catalog-card {
+                max-width: 100%;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .feature-card {
+                padding: 24px;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .contact-form {
+                padding: 24px;
+            }
+
+            .form-input,
+            .form-textarea {
+                font-size: 14px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+                text-align: center;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-section {
+                align-items: center;
+            }
+
+            .footer-links a {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 10px;
+            }
+
+            .logo-text {
+                font-size: 18px;
+            }
+
+            .logo-icon {
+                width: 28px;
+                height: 28px;
+            }
+
+            .nav-cta {
+                padding: 8px 16px;
+                font-size: 14px;
+            }
+
+            .hero {
+                height: 50vh;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-description {
+                font-size: 0.9rem;
+                margin-bottom: 24px;
+            }
+
+            .hero-content {
+                max-width: 100%;
+                padding: 0 10px;
+            }
+
+            .carousel-controls {
+                width: 36px;
+                height: 36px;
+            }
+
+            .carousel-prev {
+                left: 10px;
+            }
+
+            .carousel-next {
+                right: 10px;
+            }
+
+            .indicator {
+                width: 10px;
+                height: 10px;
+            }
+
+            .section {
+                padding: 40px 0;
+            }
+
+            .section-header {
+                margin-bottom: 40px;
+            }
+
+            .badge {
+                font-size: 12px;
+                padding: 4px 12px;
+            }
+
+            .section-title {
+                font-size: 1.75rem;
+            }
+
+            .section-description {
+                font-size: 0.9rem;
+                padding: 0 10px;
+            }
+
+            .certifications-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .cert-icon {
+                width: 40px;
+                height: 40px;
+            }
+
+            .cert-name {
+                font-size: 11px;
+            }
+
+            .catalog-select {
+                max-width: 100%;
+                font-size: 13px;
+            }
+
+            .catalog-content {
+                padding: 16px;
+            }
+
+            .catalog-title {
+                font-size: 1.1rem;
+            }
+
+            .catalog-description {
+                font-size: 0.9rem;
+            }
+
+            .catalog-btn {
+                font-size: 14px;
+                padding: 8px;
+            }
+
+            .feature-card {
+                padding: 20px;
+            }
+
+            .feature-icon {
+                width: 40px;
+                height: 40px;
+            }
+
+            .feature-text h3 {
+                font-size: 1.1rem;
+            }
+
+            .feature-text p {
+                font-size: 0.9rem;
+            }
+
+            .contact-item {
+                padding: 16px;
+            }
+
+            .contact-icon {
+                width: 40px;
+                height: 40px;
+            }
+
+            .contact-text h3 {
+                font-size: 1rem;
+            }
+
+            .contact-text a,
+            .contact-text p {
+                font-size: 0.9rem;
+            }
+
+            .social-link {
+                width: 40px;
+                height: 40px;
+            }
+
+            .form-submit {
+                font-size: 14px;
+                padding: 10px 20px;
+            }
+
+            .footer {
+                padding: 60px 0 24px;
+            }
+
+            .footer-section h5 {
+                font-size: 1rem;
+            }
+
+            .footer-section p,
+            .footer-links a,
+            .footer-bottom p {
+                font-size: 0.9rem;
+            }
+
+            .footer-social a {
+                width: 36px;
+                height: 36px;
+            }
+        }
+
+        @media (max-width: 320px) {
+            .hero-title {
+                font-size: 1.75rem;
+            }
+
+            .hero-description {
+                font-size: 0.85rem;
+            }
+
+            .btn {
+                font-size: 14px;
+                padding: 10px 20px;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .catalog-image {
+                height: 150px;
+            }
+
+            .catalog-title {
+                font-size: 1rem;
+            }
+
+            .catalog-description {
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-4 {
+            margin-bottom: 16px;
+        }
+
+        .mt-4 {
+            margin-top: 16px;
+        }
+    </style>
+</head>
+<body>
+    <!-- [Original HTML content remains unchanged as per your request] -->
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-sparkles"></i>
+                    </div>
+                    <span class="logo-text">NextGen Solutions</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#features">Why Choose Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <a href="#" class="nav-cta">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-bg"></div>
+        <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=1200&h=600&fit=crop" alt="Innovation" class="hero-image active" data-slide="0">
+        <img src="https://images.unsplash.com/photo-1553484771-371a605b060b?w=1200&h=600&fit=crop" alt="Quality" class="hero-image" data-slide="1">
+        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1200&h=600&fit=crop" alt="Partnership" class="hero-image" data-slide="2">
+        
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title" id="hero-title">Innovation at Its Best</h1>
+                <p class="hero-description" id="hero-description">Leading the industry with cutting-edge solutions and exceptional service quality.</p>
+                <div class="hero-buttons">
+                    <a href="#catalog" class="btn btn-primary">
+                        Explore Solutions
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#features" class="btn btn-outline">Learn More</a>
+                </div>
+            </div>
+        </div>
+
+        <button class="carousel-controls carousel-prev" onclick="prevSlide()">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="carousel-controls carousel-next" onclick="nextSlide()">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <div class="carousel-indicators">
+            <button class="indicator active" onclick="goToSlide(0)"></button>
+            <button class="indicator" onclick="goToSlide(1)"></button>
+            <button class="indicator" onclick="goToSlide(2)"></button>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section class="section section-white">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge">Trusted & Certified</span>
+                <h2 class="section-title">Next-Gen Affiliations</h2>
+                <p class="section-description">Our certifications and partnerships demonstrate our commitment to excellence and quality standards.</p>
+            </div>
+            <div class="certifications-grid">
+                <div class="cert-item">
+                    <div class="cert-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <span class="cert-name">GeM Certification</span>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-icon">
+                        <i class="fas fa-file-invoice"></i>
+                    </div>
+                    <span class="cert-name">GST Certification</span>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <span class="cert-name">ISO 9001:2015</span>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-icon">
+                        <i class="fas fa-industry"></i>
+                    </div>
+                    <span class="cert-name">MSME Certification</span>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <span class="cert-name">MSME Logo</span>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-icon">
+                        <i class="fas fa-trademark"></i>
+                    </div>
+                    <span class="cert-name">Trademark Registration</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section id="catalog" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge">Our Products</span>
+                <h2 class="section-title">Catalog Portfolio</h2>
+                <p class="section-description">Explore our comprehensive range of products across different categories, each designed to meet your specific needs.</p>
+                
+                <select class="catalog-select" id="catalogSelect">
+                    <option value="" disabled selected>Select a Catalog Category</option>
+                    <option value="healthcare">Healthcare</option>
+                    <option value="technology">Technology</option>
+                    <option value="education">Education</option>
+                    <option value="gifts">Gifts</option>
+                </select>
+            </div>
+
+            <!-- Healthcare Catalog -->
+            <div class="catalog-grid hidden" id="healthcare">
+                <div class="catalog-card">
+                    <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=300&h=200&fit=crop" alt="Medical Devices" class="catalog-image">
+                    <div class="catalog-content">
+                        <h3 class="catalog-title">Medical Devices</h3>
+                        <p class="catalog-description">High-quality medical devices for hospitals and clinics.</p>
+                        <button class="catalog-btn">Learn More <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+                <div class="catalog-card">
+                    <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=300&h=200&fit=crop" alt="Patient Care" class="catalog-image">
+                    <div class="catalog-content">
+                        <h3 class="catalog-title">Patient Care</h3>
+                        <p class="catalog-description">Comprehensive solutions for patient care and monitoring.</p>
+                        <button class="catalog-btn">Learn More <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+                <div class="catalog-card">
+                    <img src="https://images.unsplash.com/photo-1551601651-2a8555f1a136?w=300&h=200&fit=crop" alt="Flat Panel" class="catalog-image">
+                    <div class="catalog-content">
+                        <h3 class="catalog-title">Flat Panel</h3>
+                        <p class="catalog-description">Advanced flat panel systems for medical diagnostics.</p>
+                        <button class="catalog-btn">Learn More <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technology Catalog -->
+            <div class="catalog-grid hidden" id="technology">
+                <div class="catalog-card">
+                    <img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?w=300&h=200&fit=crop" alt="Smart Gadgets" class="catalog-image">
+                    <div class="catalog-content">
+                        <h3 class="catalog-title">Smart Gadgets</h3>
+                        <p class="catalog-description">Innovative smart gadgets for everyday use.</p>
+                        <button class="catalog-btn">Learn More <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+                <div class="catalog-card">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=300&h=200&fit=crop" alt="Software Solutions" class="catalog-image">
+                    <div class="catalog-content">
+                        <h3 class="catalog-title">Software Solutions</h3>
+                        <p class="catalog-description">Advanced software for business automation.</p>
+                        <button class="catalog-btn">Learn More <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Education Catalog -->
+            <div class="catalog-grid hidden" id="education">
+                <div class="catalog-card">
+                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=300&h=200&fit=crop" alt="Learning Tools" class="catalog-image">
+                    <div class="catalog-content">
+                        <h3 class="catalog-title">Learning Tools</h3>
+                        <p class="catalog-description">Interactive tools for effective learning.</p>
+                        <button class="catalog-btn">Learn More <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+                <div class="catalog-card">
+                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=300&h=200&fit=crop" alt="Educational Kits" class="catalog-image">
+                    <div class="catalog-content">
+                        <h3 class="catalog-title">Educational Kits</h3>
+                        <p class="catalog-description">Hands-on kits for students and educators.</p>
+                        <button class="catalog-btn">Learn More <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gifts Catalog -->
+            <div class="catalog-grid hidden" id="gifts">
+                <div class="catalog-card">
+                    <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=300&h=200&fit=crop" alt="CRAFTIKA" class="catalog-image">
+                    <div class="catalog-content">
+                        <h3 class="catalog-title">CRAFTIKA</h3>
+                        <p class="catalog-description">Unique handcrafted gift items for special occasions.</p>
+                        <button class="catalog-btn">Learn More <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+                <div class="catalog-card">
+                    <img src="https://images.unsplash.com/photo-1586953208448-b95a79798f07?w=300&h=200&fit=crop" alt="Metal Pen Set" class="catalog-image">
+                    <div class="catalog-content">
+                        <h3 class="catalog-title">Metal Pen Set</h3>
+                        <p class="catalog-description">Elegant metal pen sets for professional gifting.</p>
+                        <button class="catalog-btn">Learn More <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+                <div class="catalog-card">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=300&h=200&fit=crop" alt="Key Chain" class="catalog-image">
+                    <div class="catalog-content">
+                        <h3 class="catalog-title">Key Chain</h3>
+                        <p class="catalog-description">Stylish and durable key chains for daily use.</p>
+                        <button class="catalog-btn">Learn More <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+                <div class="catalog-card">
+                    <img src="https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?w=300&h=200&fit=crop" alt="Wall Clock" class="catalog-image">
+                    <div class="catalog-content">
+                        <h3 class="catalog-title">Wall Clock</h3>
+                        <p class="catalog-description">Modern wall clocks for offices and homes.</p>
+                        <button class="catalog-btn">Learn More <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+                <div class="catalog-card">
+                    <img src="https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?w=300&h=200&fit=crop" alt="Pens" class="catalog-image">
+                    <div class="catalog-content">
+                        <h3 class="catalog-title">Pens</h3>
+                        <p class="catalog-description">Premium pens for everyday use and gifting.</p>
+                        <button class="catalog-btn">Learn More <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section section-white">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge">Why Choose Us</span>
+                <h2 class="section-title">Our Key Features</h2>
+                <p class="section-description">Discover what sets us apart and makes us the preferred choice for businesses worldwide.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-content">
+                        <div class="feature-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h3>Comprehensive Catalog Services</h3>
+                            <p>We provide detailed and customized catalogs for a wide range of products, tailored to your needs.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-content">
+                        <div class="feature-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h3>Client-Centric Approach</h3>
+                            <p>We prioritize client needs, ensuring a seamless and structured ordering process.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-content">
+                        <div class="feature-icon">
+                            <i class="fas fa-boxes-stacked"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h3>Bulk Order Solutions</h3>
+                            <p>We specialize in handling large-scale bulk orders with efficiency and reliability.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-content">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h3>Quality Assurance</h3>
+                            <p>We deliver high-quality products and services, ensuring customer satisfaction.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-content">
+                        <div class="feature-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h3>Memento Creation</h3>
+                            <p>We design and create mementos for government and private offices, perfect for events and recognitions.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-content">
+                        <div class="feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h3>Expert Team</h3>
+                            <p>Our team consists of skilled professionals with a proven track record in delivering quality services.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <a href="#contact" class="btn btn-primary">
+                    Get Started Today
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge">Get In Touch</span>
+                <h2 class="section-title">Contact Us</h2>
+                <p class="section-description">Ready to start your journey with us? Get in touch and let's discuss how we can help your business grow.</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h3>Email</h3>
+                            <a href="mailto:info@example.com">info@example.com</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h3>Phone</h3>
+                            <a href="tel:+1234567890">+123-456-7890</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h3>Address</h3>
+                            <p>123 Business St, City, Country</p>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://facebook.com" target="_blank" class="social-link">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://twitter.com" target="_blank" class="social-link">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" class="social-link">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="https://instagram.com" target="_blank" class="social-link">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <h3 class="mb-4">Send Us a Message</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" class="form-input" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" class="form-input" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea class="form-textarea" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="form-submit">
+                            Send Message
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <div class="logo mb-4">
+                        <div class="logo-icon">
+                            <i class="fas fa-sparkles"></i>
+                        </div>
+                        <span class="logo-text" style="color: white;">NextGen Solutions</span>
+                    </div>
+                    <p>We are a leading provider of innovative products and services in healthcare, technology, education, and gifting solutions, committed to quality and customer satisfaction.</p>
+                </div>
+                <div class="footer-section">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="#home"><i class="fas fa-check-circle"></i> Home</a></li>
+                        <li><a href="#about"><i class="fas fa-check-circle"></i> About</a></li>
+                        <li><a href="#features"><i class="fas fa-check-circle"></i> Why Choose Us</a></li>
+                        <li><a href="#contact"><i class="fas fa-check-circle"></i> Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h5>Contact Info</h5>
+                    <div class="contact-info">
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                            <i class="fas fa-envelope" style="color: #2563eb;"></i>
+                            <a href="mailto:info@example.com" style="color: #9ca3af;">info@example.com</a>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                            <i class="fas fa-phone" style="color: #2563eb;"></i>
+                            <a href="tel:+1234567890" style="color: #9ca3af;">+123-456-7890</a>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <i class="fas fa-map-marker-alt" style="color: #2563eb;"></i>
+                            <span style="color: #9ca3af;">123 Business St, City, Country</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p style="color: #9ca3af;">© 2025 NextGen Solutions. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="https://facebook.com" target="_blank">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://twitter.com" target="_blank">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="https://linkedin.com" target="_blank">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://instagram.com" target="_blank">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // [Original JavaScript content remains unchanged as per your request]
+        // Carousel functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.hero-image');
+        const indicators = document.querySelectorAll('.indicator');
+        const heroTitle = document.getElementById('hero-title');
+        const heroDescription = document.getElementById('hero-description');
+
+        const slideContent = [
+            {
+                title: "Innovation at Its Best",
+                description: "Leading the industry with cutting-edge solutions and exceptional service quality."
+            },
+            {
+                title: "Quality You Can Trust",
+                description: "Delivering excellence through our comprehensive range of products and services."
+            },
+            {
+                title: "Your Success Partner",
+                description: "Empowering businesses with reliable solutions and dedicated support."
+            }
+        ];
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+            indicators.forEach((indicator, i) => {
+                indicator.classList.toggle('active', i === index);
+            });
+            
+            heroTitle.textContent = slideContent[index].title;
+            heroDescription.textContent = slideContent[index].description;
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            showSlide(currentSlide);
+        }
+
+        // Auto-play carousel
+        setInterval(nextSlide, 5000);
+
+        // Catalog functionality
+        const catalogSelect = document.getElementById('catalogSelect');
+        const catalogGrids = document.querySelectorAll('.catalog-grid');
+
+        catalogSelect.addEventListener('change', function() {
+            const selectedValue = this.value;
+            
+            // Hide all catalog grids
+            catalogGrids.forEach(grid => {
+                grid.classList.remove('active');
+                grid.classList.add('hidden');
+            });
+
+            // Show selected catalog grid
+            if (selectedValue) {
+                const selectedGrid = document.getElementById(selectedValue);
+                if (selectedGrid) {
+                    selectedGrid.classList.remove('hidden');
+                    setTimeout(() => {
+                        selectedGrid.classList.add('active');
+                    }, 50);
+                }
+            }
+        });
+
+        // Contact form functionality
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to navbar
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.feature-card, .catalog-card, .cert-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
